@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Courses</title>
+    <style>
+      .course-card {
+        background-color: #fff; /* لون خلفية الكارد */
+        color: #333; /* لون النص الأساسي */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* الظل */
+        border: 1px solid #e0e0e0; /* حدود الكارد */
+        transition: all 0.3s ease;
+      }
+      [data-theme="dark"] .course-card {
+        background-color: var(--bg-color-alt);
+        color: var(--text-color);
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+      }
+      .course-card .card-title {
+        color: var(--text-color);
+      }
+
+      .course-card .card-text {
+        color: var(--text-color-light);
+      }
+
+      .course-card .card-text i {
+        color: var(--primary-color);
+      }
+
+      .course-card .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .course-card .btn-primary:hover {
+        background-color: var(--primary-color-hover);
+        border-color: var(--primary-color-hover);
+      }
+      .course-details {
+        display: none;
+      }
+      .modal-content {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e0e0e0;
+      }
+
+      .modal-header,
+      .modal-body {
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .modal-header .modal-title {
+        color: #000;
+        font-weight: 600;
+      }
+
+      .modal-body {
+        color: #333;
+      }
+
+      .modal-footer {
+        border-top: 1px solid #e0e0e0;
+      }
+
+      /* Dark mode styles for the modal */
+      [data-theme="dark"] .modal-content {
+        background-color: var(--bg-color-alt);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--card-shadow);
+      }
+
+      [data-theme="dark"] .modal-header {
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      [data-theme="dark"] .modal-header .modal-title,
+      [data-theme="dark"] .modal-body,
+      [data-theme="dark"] .modal-body p {
+        color: var(--text-color) !important;
+      }
+
+      [data-theme="dark"] .modal-body h5 {
+        color: var(--primary-color);
+      }
+
+      [data-theme="dark"] .modal-body ul li {
+        color: var(--text-color-light);
+      }
+
+      [data-theme="dark"] .modal-footer {
+        border-top: 1px solid var(--border-color);
+      }
+      .courses button {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+      .card-img-top {
+        width: 100%;
+        height: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="#">
+            <img
+              src="./image/logo.jpg"
+              alt="Edu Masters Logo"
+              class="logo-img"
+            />
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./index.html#home"
+                  data-en="Home"
+                  data-ar="الرئيسية"
+                  >Home</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#administration"
+                  data-en="Administration"
+                  data-ar="الأداره"
+                  >Administration</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./index.html#features"
+                  data-en="Features"
+                  data-ar="المميزات"
+                  >Features</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./courses.html"
+                  data-en="Courses"
+                  data-ar="الكورسات"
+                  >Courses</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./index.html#about"
+                  data-en="About Us"
+                  data-ar="نبذه عنا "
+                  >About Us</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#faq"
+                  data-en="FAQ"
+                  data-ar="الأسئلة الشائعة"
+                  >FAQ</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./index.html#contact"
+                  data-en="Contact"
+                  data-ar="اتصل بنا"
+                  >Contact</a
+                >
+              </li>
+              <li class="nav-item">
+                <button
+                  id="themeToggle"
+                  class="btn btn-sm btn-outline-primary ms-2"
+                  onclick="toggleTheme()"
+                >
+                  <i class="fas fa-moon"></i>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button
+                  id="langToggle"
+                  class="btn btn-sm btn-outline-primary ms-2"
+                  onclick="toggleLanguage()"
+                  data-en="العربية"
+                  data-ar="English"
+                >
+                  العربية
+                </button>
+              </li>
+            </ul>
+
+            <!-- الأزرار القديمة تمت إزالتها وإضافتها في القائمة الرئيسية -->
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="courses">
+      <div class="container my-5">
+        <h1
+          class="text-center mb-4"
+          data-en="Training courses"
+          data-ar=" الدورات التدربية"
+        >
+          الدورات التدريبية
+        </h1>
+
+        <div class="bt-up d-flex flex-wrap justify-content-center gap-3 mb-5">
+          <button
+            class="btn btn-primary"
+            data-en="children"
+            data-ar=" للاطفال"
+            onclick="showCategory('kids')"
+          >
+            الأطفال
+          </button>
+          <button
+            class="btn btn-primary"
+            data-en="Programming Basics"
+            data-ar=" أساسيات البرمجة"
+            onclick="showCategory('foundation')"
+          >
+            التأسيس
+          </button>
+          <button
+            class="btn btn-primary"
+            data-en="Tracks"
+            data-ar="المسارات البرمجية"
+            onclick="showCategory('tracks')"
+          >
+            المسارات البرمجية
+          </button>
+        </div>
+
+        <div
+          id="kidsContent"
+          class="row g-4 course-details justify-content-center"
+        >
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/scratch.jr-2.png"
+                class="card-img-top"
+                alt="..."
+              />
+              <div class="card-body">
+                <h4
+                  class="card-title"
+                  data-en="Scratch.jr"
+                  data-ar="Scratch.jr"
+                >
+                  Scratch.jr
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 2 months (9 sessions)"
+                    data-ar="المدة: شهرين (9 حصص)"
+                  ></span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+
+                  <span
+                    data-en="Target Audience: Ages 6-12"
+                    data-ar="الفئة المستهدفة: من 6 إلى 12 سنة"
+                  ></span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span
+                    data-en="Level: Beginner"
+                    data-ar="المستوى: للمبتدئين"
+                  ></span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Course completion certificate"
+                    data-ar="الشهادة: شهادة إتمام الدورة"
+                  ></span>
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#kidsModal1"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/scratch3-2.png"
+                class="card-img-top"
+                alt="..."
+              />
+              <div class="card-body">
+                <h4 class="card-title" data-en="Scratch 3" data-ar="Scratch 3">
+                  Scratch 3
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 3 months (12 sessions)"
+                    data-ar="المدة: 3 شهور (12 حصة)"
+                    >المدة: 3 شهور (12 حصة)</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: Ages 12-15"
+                    data-ar="الفئة المستهدفة: من 12 إلى 15 سنة"
+                    >الفئة المستهدفة: من 12 إلى 15 سنة</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span data-en="Level: Advanced" data-ar="المستوى: متقدم"
+                    >المستوى: متقدم</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                    >الشهادة: شهادة معتمدة</span
+                  >
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#kidsModal2"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="foundationContent"
+          class="row g-4 course-details justify-content-center"
+        >
+          <!-- c++-->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/c++.jpg"
+                class="card-img-top"
+                alt="C++ Course"
+              />
+              <div class="card-body">
+                <h4 class="card-title" data-en="C++" data-ar="لغة C++">
+                  لغة C++
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 2 months (16 sessions)"
+                    data-ar="المدة: شهرين (16 حصة)"
+                    >المدة: شهرين (16 حصة)</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: Ages 15+"
+                    data-ar="الفئة المستهدفة: +15 سنة"
+                    >الفئة المستهدفة: +15 سنة</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span data-en="Level: Expert" data-ar="المستوى: خبير"
+                    >المستوى: خبير</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                    >الشهادة: شهادة معتمدة</span
+                  >
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#cppModal"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- python1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/python-basics.png"
+                class="card-img-top"
+                alt="صورة توضيحية لكورس بايثون"
+              />
+              <div class="card-body">
+                <h4
+                  class="card-title"
+                  data-en="Programming Basics with Python"
+                  data-ar="أساسيات البرمجة باستخدام بايثون"
+                >
+                  أساسيات البرمجة باستخدام بايثون
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 1 month (8 sessions)"
+                    data-ar="المدة: شهر واحد (8 حصص)"
+                    >المدة: شهر واحد (8 حصص)</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: Ages 16-25"
+                    data-ar="الفئة المستهدفة: من 16 إلى 25 سنة"
+                    >الفئة المستهدفة: من 16 إلى 25 سنة</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span data-en="Level: Beginner" data-ar="المستوى: مبتدئ"
+                    >المستوى: مبتدئ</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                    >الشهادة: شهادة معتمدة</span
+                  >
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#pythonBasicsModal"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- python2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/python-oop.png"
+                class="card-img-top"
+                alt="صورة توضيحية لكورس بايثون"
+              />
+              <div class="card-body">
+                <h4
+                  class="card-title"
+                  data-en="Python: OOP, Data Structures, and Algorithms"
+                  data-ar="بايثون: البرمجة الشيئية وهياكل البيانات والخوارزميات"
+                >
+                  بايثون: البرمجة الشيئية وهياكل البيانات والخوارزميات
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 1 month (8 sessions)"
+                    data-ar="المدة: شهر واحد (8 حصص)"
+                    >المدة: شهر واحد (8 حصص)</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: Ages 16-25"
+                    data-ar="الفئة المستهدفة: من 16 إلى 25 سنة"
+                    >الفئة المستهدفة: من 16 إلى 25 سنة</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span data-en="Level: Intermediate" data-ar="المستوى: متوسط"
+                    >المستوى: متوسط</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                    >الشهادة: شهادة معتمدة</span
+                  >
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#pythonAdvancedModal"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tracksContent" class="row g-4 course-details">
+          <!-- front end -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/frontend.jpg"
+                class="card-img-top"
+                alt="Front-End Course (React)"
+              />
+              <div class="card-body">
+                <h4
+                  class="card-title"
+                  data-en="Front-End (React) Development"
+                  data-ar="تطوير الواجهة الأمامية (React)"
+                >
+                  تطوير الواجهة الأمامية (React)
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 5 months (43 sessions)"
+                    data-ar="المدة: 4 شهور (16 حصة)"
+                  >
+                    المدة: 4 شهور (16 حصة)
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: No specific age group mentioned."
+                    data-ar="الفئة المستهدفة: بدون تحديد فئة معينة."
+                  >
+                    الفئة المستهدفة: بدون تحديد فئة معينة.
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span data-en="Level: Advanced" data-ar="المستوى: متقدم">
+                    المستوى: متقدم
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                  >
+                    الشهادة: شهادة معتمدة
+                  </span>
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#reactModal"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- back -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/backend.jpg"
+                class="card-img-top"
+                alt="Back-End Course (Node.js)"
+              />
+              <div class="card-body">
+                <h4
+                  class="card-title"
+                  data-en="Back-End (Node.js) Development"
+                  data-ar="تطوير الواجهة الخلفية (Node.js)"
+                >
+                  تطوير الواجهة الخلفية (Node.js)
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 4 months (36 sessions)"
+                    data-ar="المدة: 4 شهور (36 حصة)"
+                  >
+                    المدة: 4 شهور (36 حصة)
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: No specific age group mentioned."
+                    data-ar="الفئة المستهدفة: بدون تحديد فئة معينة."
+                  >
+                    الفئة المستهدفة: بدون تحديد فئة معينة.
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span data-en="Level: Advanced" data-ar="المستوى: متقدم">
+                    المستوى: متقدم
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                  >
+                    الشهادة: شهادة معتمدة
+                  </span>
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#nodejsModal"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- fullstack -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/fullstack.jpg"
+                class="card-img-top"
+                alt="Full-Stack Course"
+              />
+              <div class="card-body">
+                <h4
+                  class="card-title"
+                  data-en="Full-Stack Development"
+                  data-ar="تطوير الويب المتكامل (Full-Stack)"
+                >
+                  تطوير الويب المتكامل (Full-Stack)
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 10 months (2 months of training, 96 sessions)"
+                    data-ar="المدة: 10 شهور (شهرين تدريب، 96 محاضرة)"
+                  >
+                    المدة: 10 شهور (شهرين تدريب، 96 محاضرة)
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: No specific age group mentioned."
+                    data-ar="الفئة المستهدفة: بدون تحديد فئة معينة."
+                  >
+                    الفئة المستهدفة: بدون تحديد فئة معينة.
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span data-en="Level: Expert" data-ar="المستوى: خبير">
+                    المستوى: خبير
+                  </span>
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                  >
+                    الشهادة: شهادة معتمدة
+                  </span>
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#fullstackModal"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- ai -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="./image/ai-track.jpg"
+                class="card-img-top"
+                alt="صورة توضيحية لمسار الذكاء الاصطناعي"
+              />
+              <div class="card-body">
+                <h4
+                  class="card-title"
+                  data-en="6-Month AI Track"
+                  data-ar="مسار الذكاء الاصطناعي (6 شهور)"
+                >
+                  مسار الذكاء الاصطناعي (6 شهور)
+                </h4>
+                <p class="card-text">
+                  <i class="fas fa-clock"></i>
+                  <span
+                    data-en="Duration: 6 months (48 sessions)"
+                    data-ar="المدة: 6 شهور (48 حصة)"
+                    >المدة: 6 شهور (48 حصة)</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-user-friends"></i>
+                  <span
+                    data-en="Target Audience: Ages 12-25"
+                    data-ar="الفئة المستهدفة: من 12 إلى 25 سنة"
+                    >الفئة المستهدفة: من 12 إلى 25 سنة</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-chart-line"></i>
+                  <span
+                    data-en="Level: All Levels"
+                    data-ar="المستوى: جميع المستويات"
+                    >المستوى: جميع المستويات</span
+                  >
+                </p>
+                <p class="card-text">
+                  <i class="fas fa-certificate"></i>
+                  <span
+                    data-en="Certificate: Accredited Certificate"
+                    data-ar="الشهادة: شهادة معتمدة"
+                    >الشهادة: شهادة معتمدة</span
+                  >
+                </p>
+                <button
+                  class="btn btn-primary w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#aiTrackModal"
+                  data-en="Read More"
+                  data-ar="اقرأ المزيد"
+                >
+                  اقرأ المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="modal fade"
+        id="kidsModal1"
+        tabindex="-1"
+        aria-labelledby="kidsModal1Label"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="kidsModal1Label"
+                data-en="Scratch.jr Course Details"
+                data-ar="تفاصيل كورس Scratch.jr"
+              >
+                تفاصيل كورس Scratch.jr
+              </h5>
+            </div>
+            <div class="modal-body">
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <p
+                data-en="This course focuses on:"
+                data-ar="هذا الكورس يركز على:"
+              >
+                هذا الكورس يركز على:
+              </p>
+              <ul>
+                <li
+                  data-en="Introduction to programming basics for kids."
+                  data-ar="مقدمة في أساسيات البرمجة للأطفال."
+                >
+                  مقدمة في أساسيات البرمجة للأطفال.
+                </li>
+                <li
+                  data-en="Using visual programming tools like Scratch."
+                  data-ar="استخدام أدوات برمجية بصرية مثل Scratch."
+                >
+                  استخدام أدوات برمجية بصرية مثل Scratch.
+                </li>
+                <li
+                  data-en="Building interactive stories and simple games."
+                  data-ar="بناء قصص تفاعلية وألعاب بسيطة."
+                >
+                  بناء قصص تفاعلية وألعاب بسيطة.
+                </li>
+              </ul>
+              <p
+                data-en="The course is suitable for children aged 6 to 12."
+                data-ar="الكورس مناسب للأطفال من سن 6 إلى 12 سنة."
+              >
+                الكورس مناسب للأطفال من سن 6 إلى 12 سنة.
+              </p>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="modal fade"
+        id="kidsModal2"
+        tabindex="-1"
+        aria-labelledby="kidsModal1Labe2"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="kidsModal1Label"
+                data-en="Scratch 3 Course Details"
+                data-ar="تفاصيل كورس Scratch 3"
+              >
+                تفاصيل كورس Scratch 3
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="This advanced course builds on the basics of Scratch, teaching students to create more complex projects."
+                data-ar="هذا الكورس المتقدم يبني على أساسيات سكراتش، ويعلم الطلاب كيفية إنشاء مشاريع أكثر تعقيداً."
+              >
+                هذا الكورس المتقدم يبني على أساسيات سكراتش، ويعلم الطلاب كيفية
+                إنشاء مشاريع أكثر تعقيداً.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Advanced programming concepts like loops, variables, and functions."
+                  data-ar="مفاهيم برمجية متقدمة مثل الحلقات والمتغيرات والدوال."
+                >
+                  مفاهيم برمجية متقدمة مثل الحلقات والمتغيرات والدوال.
+                </li>
+                <li
+                  data-en="Creating advanced animations and interactive games."
+                  data-ar="صناعة رسوم متحركة وألعاب تفاعلية متقدمة."
+                >
+                  صناعة رسوم متحركة وألعاب تفاعلية متقدمة.
+                </li>
+                <li
+                  data-en="Problem-solving skills and algorithmic thinking."
+                  data-ar="مهارات حل المشكلات والتفكير الخوارزمي."
+                >
+                  مهارات حل المشكلات والتفكير الخوارزمي.
+                </li>
+                <li
+                  data-en="Using AI to create projects and games."
+                  data-ar="استخدام الذكاء الاصطناعي لإنشاء مشاريع وألعاب."
+                >
+                  استخدام الذكاء الاصطناعي لإنشاء مشاريع وألعاب.
+                </li>
+                <li
+                  data-en="Building full projects that can be played."
+                  data-ar="بناء مشاريع كاملة يمكن اللعب عليها."
+                >
+                  بناء مشاريع كاملة يمكن اللعب عليها.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C++ -->
+      <div
+        class="modal fade"
+        id="cppModal"
+        tabindex="-1"
+        aria-labelledby="cppModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="cppModalLabel"
+                data-en="C++ Course Details"
+                data-ar="تفاصيل كورس لغة C++"
+              >
+                تفاصيل كورس لغة C++
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="This advanced course is designed for those who want to master one of the most powerful and widely used programming languages in the world."
+                data-ar="هذا الكورس المتقدم مصمم لمن يرغب في إتقان واحدة من أقوى لغات البرمجة وأكثرها استخدامًا في العالم."
+              >
+                هذا الكورس المتقدم مصمم لمن يرغب في إتقان واحدة من أقوى لغات
+                البرمجة وأكثرها استخدامًا في العالم.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Introduction to C++ syntax and object-oriented programming (OOP) concepts."
+                  data-ar="مقدمة في بناء جمل C++ ومفاهيم البرمجة الشيئية (OOP)."
+                >
+                  مقدمة في بناء جمل C++ ومفاهيم البرمجة الشيئية (OOP).
+                </li>
+                <li
+                  data-en="Working with variables, data types, and operators."
+                  data-ar="التعامل مع المتغيرات، وأنواع البيانات، والعوامل الحسابية."
+                >
+                  التعامل مع المتغيرات، وأنواع البيانات، والعوامل الحسابية.
+                </li>
+                <li
+                  data-en="Control structures (if/else, switch) and loops (for, while)."
+                  data-ar="الهياكل التحكمية (if/else, switch) والحلقات التكرارية (for, while)."
+                >
+                  الهياكل التحكمية (if/else, switch) والحلقات التكرارية (for,
+                  while).
+                </li>
+                <li
+                  data-en="Functions, arrays, and pointers."
+                  data-ar="الدوال، المصفوفات، والمؤشرات."
+                >
+                  الدوال، المصفوفات، والمؤشرات.
+                </li>
+                <li
+                  data-en="Building complex programs and applications."
+                  data-ar="بناء برامج وتطبيقات معقدة."
+                >
+                  بناء برامج وتطبيقات معقدة.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- python -->
+      <div
+        class="modal fade"
+        id="pythonBasicsModal"
+        tabindex="-1"
+        aria-labelledby="pythonBasicsModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="pythonBasicsModalLabel"
+                data-en="Programming Basics with Python Course Details"
+                data-ar="تفاصيل كورس أساسيات البرمجة باستخدام بايثون"
+              >
+                تفاصيل كورس أساسيات البرمجة باستخدام بايثون
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="This course is designed for complete beginners and introduces the fundamental concepts of programming using the Python language."
+                data-ar="هذا الكورس مصمم للمبتدئين تمامًا، ويقدم المفاهيم الأساسية للبرمجة باستخدام لغة بايثون."
+              >
+                هذا الكورس مصمم للمبتدئين تمامًا، ويقدم المفاهيم الأساسية
+                للبرمجة باستخدام لغة بايثون.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Introduction to programming and Python setup."
+                  data-ar="مقدمة في البرمجة وتثبيت بايثون."
+                >
+                  مقدمة في البرمجة وتثبيت بايثون.
+                </li>
+                <li
+                  data-en="Data types, variables, and operators."
+                  data-ar="أنواع البيانات، المتغيرات، والمعاملات."
+                >
+                  أنواع البيانات، المتغيرات، والمعاملات.
+                </li>
+                <li
+                  data-en="Conditional statements (if, if-else) and loops (for, while)."
+                  data-ar="الجمل الشرطية (if, if-else) والحلقات (for, while)."
+                >
+                  الجمل الشرطية (if, if-else) والحلقات (for, while).
+                </li>
+                <li
+                  data-en="Functions, lists, and string manipulation."
+                  data-ar="الدوال، القوائم، والتعامل مع النصوص."
+                >
+                  الدوال، القوائم، والتعامل مع النصوص.
+                </li>
+                <li
+                  data-en="Building small projects to apply your knowledge."
+                  data-ar="بناء مشاريع صغيرة لتطبيق ما تعلمته."
+                >
+                  بناء مشاريع صغيرة لتطبيق ما تعلمته.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- python2 -->
+      <div
+        class="modal fade"
+        id="pythonAdvancedModal"
+        tabindex="-1"
+        aria-labelledby="pythonAdvancedModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="pythonAdvancedModalLabel"
+                data-en="Python: OOP, Data Structures, and Algorithms Course Details"
+                data-ar="تفاصيل كورس بايثون: البرمجة الشيئية وهياكل البيانات والخوارزميات"
+              >
+                تفاصيل كورس بايثون: البرمجة الشيئية وهياكل البيانات والخوارزميات
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="This course is designed for those who have a basic understanding of Python and want to learn more advanced programming concepts."
+                data-ar="هذا الكورس مصمم للذين لديهم فهم أساسي للغة بايثون ويرغبون في تعلم مفاهيم برمجية أكثر تقدمًا."
+              >
+                هذا الكورس مصمم للذين لديهم فهم أساسي للغة بايثون ويرغبون في
+                تعلم مفاهيم برمجية أكثر تقدمًا.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Object-Oriented Programming (OOP) principles: classes, objects, inheritance, and polymorphism."
+                  data-ar="مبادئ البرمجة الشيئية (OOP): الفئات، الكائنات، الوراثة، وتعدد الأشكال."
+                >
+                  مبادئ البرمجة الشيئية (OOP): الفئات، الكائنات، الوراثة، وتعدد
+                  الأشكال.
+                </li>
+                <li
+                  data-en="Fundamental data structures: lists, tuples, sets, dictionaries, stacks, and queues."
+                  data-ar="هياكل البيانات الأساسية: القوائم، الصفوف، المجموعات، القواميس، المكدسات، والصفوف."
+                >
+                  هياكل البيانات الأساسية: القوائم، الصفوف، المجموعات، القواميس،
+                  المكدسات، والصفوف.
+                </li>
+                <li
+                  data-en="Introduction to algorithms: problem-solving, searching, and sorting algorithms."
+                  data-ar="مقدمة في الخوارزميات: حل المشكلات، خوارزميات البحث والفرز."
+                >
+                  مقدمة في الخوارزميات: حل المشكلات، خوارزميات البحث والفرز.
+                </li>
+                <li
+                  data-en="Applying advanced concepts to build a mini-project like a Library System."
+                  data-ar="تطبيق المفاهيم المتقدمة لبناء مشروع صغير مثل نظام إدارة مكتبة."
+                >
+                  تطبيق المفاهيم المتقدمة لبناء مشروع صغير مثل نظام إدارة مكتبة.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- front -->
+      <div
+        class="modal fade"
+        id="reactModal"
+        tab-index="-1"
+        aria-labelledby="reactModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="reactModalLabel"
+                data-en="Front-End (React) Course Details"
+                data-ar="تفاصيل كورس تطوير الواجهة الأمامية (React)"
+              >
+                تفاصيل كورس تطوير الواجهة الأمامية (React)
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="This comprehensive course is an in-depth dive into modern front-end development, focusing on building dynamic, single-page applications with React."
+                data-ar="هذا الكورس الشامل هو بمثابة غوص عميق في عالم تطوير الواجهة الأمامية الحديث، مع التركيز على بناء تطبيقات ويب تفاعلية ومتكاملة باستخدام React."
+              >
+                هذا الكورس الشامل هو بمثابة غوص عميق في عالم تطوير الواجهة
+                الأمامية الحديث، مع التركيز على بناء تطبيقات ويب تفاعلية
+                ومتكاملة باستخدام React.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Fundamentals of HTML, CSS, and JavaScript."
+                  data-ar="أساسيات HTML, CSS, و JavaScript."
+                >
+                  أساسيات HTML, CSS, و JavaScript.
+                </li>
+                <li
+                  data-en="Building responsive designs with frameworks like Bootstrap."
+                  data-ar="بناء تصاميم متجاوبة باستخدام أطر عمل مثل Bootstrap."
+                >
+                  بناء تصاميم متجاوبة باستخدام أطر عمل مثل Bootstrap.
+                </li>
+                <li
+                  data-en="Introduction to React.js and its core concepts (components, state, props)."
+                  data-ar="مقدمة في React.js ومفاهيمها الأساسية (المكونات، الحالة، الخصائص)."
+                >
+                  مقدمة في React.js ومفاهيمها الأساسية (المكونات، الحالة،
+                  الخصائص).
+                </li>
+                <li
+                  data-en="Working with React hooks (useState, useEffect) and routing."
+                  data-ar="العمل مع React Hooks (useState, useEffect) وإدارة التوجيه (Routing)."
+                >
+                  العمل مع React Hooks (useState, useEffect) وإدارة التوجيه
+                  (Routing).
+                </li>
+                <li
+                  data-en="Connecting with APIs and managing data flow."
+                  data-ar="الاتصال بواجهات برمجة التطبيقات (APIs) وإدارة تدفق البيانات."
+                >
+                  الاتصال بواجهات برمجة التطبيقات (APIs) وإدارة تدفق البيانات.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- back -->
+      <div
+        class="modal fade"
+        id="nodejsModal"
+        tabindex="-1"
+        aria-labelledby="nodejsModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="nodejsModalLabel"
+                data-en="Back-End (Node.js) Course Details"
+                data-ar="تفاصيل كورس تطوير الواجهة الخلفية (Node.js)"
+              >
+                تفاصيل كورس تطوير الواجهة الخلفية (Node.js)
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="This course is designed to equip you with the skills to build robust and scalable server-side applications using Node.js and its ecosystem."
+                data-ar="هذا الكورس مصمم لتزويدك بالمهارات اللازمة لبناء تطبيقات خادم قوية وقابلة للتوسع باستخدام Node.js والنظام البيئي الخاص بها."
+              >
+                هذا الكورس مصمم لتزويدك بالمهارات اللازمة لبناء تطبيقات خادم
+                قوية وقابلة للتوسع باستخدام Node.js والنظام البيئي الخاص بها.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Introduction to Node.js and npm (Node Package Manager)."
+                  data-ar="مقدمة في Node.js و npm (مدير حزم Node)."
+                >
+                  مقدمة في Node.js و npm (مدير حزم Node).
+                </li>
+                <li
+                  data-en="Building RESTful APIs with Express.js."
+                  data-ar="بناء واجهات برمجة تطبيقات (APIs) من نوع RESTful باستخدام Express.js."
+                >
+                  بناء واجهات برمجة تطبيقات (APIs) من نوع RESTful باستخدام
+                  Express.js.
+                </li>
+                <li
+                  data-en="Connecting to and managing databases (e.g., MongoDB, SQL)."
+                  data-ar="الاتصال بقواعد البيانات وإدارتها (مثل MongoDB و SQL)."
+                >
+                  الاتصال بقواعد البيانات وإدارتها (مثل MongoDB و SQL).
+                </li>
+                <li
+                  data-en="Authentication and authorization techniques."
+                  data-ar="تقنيات المصادقة والتفويض."
+                >
+                  تقنيات المصادقة والتفويض.
+                </li>
+                <li
+                  data-en="Deploying and hosting Node.js applications."
+                  data-ar="نشر واستضافة تطبيقات Node.js."
+                >
+                  نشر واستضافة تطبيقات Node.js.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- fullstack -->
+      <div
+        class="modal fade"
+        id="fullstackModal"
+        tabindex="-1"
+        aria-labelledby="fullstackModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="fullstackModalLabel"
+                data-en="Full-Stack Development Course Details"
+                data-ar="تفاصيل كورس تطوير الويب المتكامل"
+              >
+                تفاصيل كورس تطوير الويب المتكامل
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="This comprehensive course covers all essential web development technologies, from front-end design to back-end logic, including an advanced project for a full practical experience."
+                data-ar="هذا الكورس الشامل يغطي جميع تقنيات تطوير الويب الأساسية، من تصميم الواجهة الأمامية إلى منطق الواجهة الخلفية، بما في ذلك مشروع متكامل لتجربة عملية كاملة."
+              >
+                هذا الكورس الشامل يغطي جميع تقنيات تطوير الويب الأساسية، من
+                تصميم الواجهة الأمامية إلى منطق الواجهة الخلفية، بما في ذلك
+                مشروع متكامل لتجربة عملية كاملة.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Front-End Fundamentals: HTML5, CSS3, Responsive Design (Bootstrap)."
+                  data-ar="أساسيات الواجهة الأمامية: HTML5, CSS3، والتصميم المتجاوب (باستخدام Bootstrap)."
+                >
+                  أساسيات الواجهة الأمامية: HTML5, CSS3، والتصميم المتجاوب
+                  (باستخدام Bootstrap).
+                </li>
+                <li
+                  data-en="Programming Basics: Core JavaScript and modern ES6+ features."
+                  data-ar="أساسيات البرمجة: مفاهيم JavaScript الأساسية ومميزات ES6+ الحديثة."
+                >
+                  أساسيات البرمجة: مفاهيم JavaScript الأساسية ومميزات ES6+
+                  الحديثة.
+                </li>
+                <li
+                  data-en="Advanced JavaScript: DOM Manipulation, Asynchronous JS (Promises, async/await), and APIs."
+                  data-ar="JavaScript متقدم: التحكم في DOM، البرمجة غير المتزامنة (Promises, async/await)، وواجهات برمجة التطبيقات."
+                >
+                  JavaScript متقدم: التحكم في DOM، البرمجة غير المتزامنة
+                  (Promises, async/await)، وواجهات برمجة التطبيقات.
+                </li>
+                <li
+                  data-en="React.js: Building UIs with components, hooks (useState, useEffect), and state management."
+                  data-ar="React.js: بناء واجهات المستخدم بالمكونات، الـ Hooks (useState, useEffect)، وإدارة الحالة."
+                >
+                  React.js: بناء واجهات المستخدم بالمكونات، الـ Hooks (useState,
+                  useEffect)، وإدارة الحالة.
+                </li>
+                <li
+                  data-en="Back-End: Creating server-side logic and RESTful APIs using Node.js and Express.js."
+                  data-ar="الواجهة الخلفية: إنشاء منطق الخادم وواجهات RESTful APIs باستخدام Node.js و Express.js."
+                >
+                  الواجهة الخلفية: إنشاء منطق الخادم وواجهات RESTful APIs
+                  باستخدام Node.js و Express.js.
+                </li>
+                <li
+                  data-en="Databases: Working with MongoDB for data storage."
+                  data-ar="قواعد البيانات: العمل مع MongoDB لتخزين البيانات."
+                >
+                  قواعد البيانات: العمل مع MongoDB لتخزين البيانات.
+                </li>
+                <li
+                  data-en="Practical Projects: Applying all skills to build a complete Full-Stack application."
+                  data-ar="المشاريع العملية: تطبيق جميع المهارات لبناء تطبيق ويب متكامل."
+                >
+                  المشاريع العملية: تطبيق جميع المهارات لبناء تطبيق ويب متكامل.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ai -->
+      <div
+        class="modal fade"
+        id="aiTrackModal"
+        tabinsex="-1"
+        aria-labelledby="aiTrackModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="aiTrackModalLabel"
+                data-en="6-Month AI Track Details"
+                data-ar="تفاصيل مسار الذكاء الاصطناعي (6 شهور)"
+              >
+                تفاصيل مسار الذكاء الاصطناعي (6 شهور)
+              </h5>
+            </div>
+            <div class="modal-body">
+              <p
+                data-en="A comprehensive 6-month track that takes you from programming basics to building your own AI models and data analysis projects."
+                data-ar="مسار شامل لمدة 6 شهور يأخذك من أساسيات البرمجة إلى بناء نماذج ذكاء اصطناعي ومشاريع تحليل بيانات خاصة بك."
+              >
+                مسار شامل لمدة 6 شهور يأخذك من أساسيات البرمجة إلى بناء نماذج
+                ذكاء اصطناعي ومشاريع تحليل بيانات خاصة بك.
+              </p>
+              <h5 data-en="What will you learn?" data-ar="ماذا ستتعلم؟">
+                ماذا ستتعلم؟
+              </h5>
+              <ul>
+                <li
+                  data-en="Python programming basics and practical projects."
+                  data-ar="أساسيات برمجة بايثون ومشاريع عملية."
+                >
+                  أساسيات برمجة بايثون ومشاريع عملية.
+                </li>
+                <li
+                  data-en="Mathematics and statistics concepts essential for AI."
+                  data-ar="المفاهيم الرياضية والإحصائية الأساسية للذكاء الاصطناعي."
+                >
+                  المفاهيم الرياضية والإحصائية الأساسية للذكاء الاصطناعي.
+                </li>
+                <li
+                  data-en="Data analysis and visualization using Excel, Pandas, and Matplotlib."
+                  data-ar="تحليل البيانات وتصورها باستخدام Excel و Pandas و Matplotlib."
+                >
+                  تحليل البيانات وتصورها باستخدام Excel و Pandas و Matplotlib.
+                </li>
+                <li
+                  data-en="Introduction to Machine Learning (Supervised & Unsupervised Learning) with practical applications."
+                  data-ar="مقدمة في تعلم الآلة (التعلم الإشرافي وغير الإشرافي) وتطبيقات عملية."
+                >
+                  مقدمة في تعلم الآلة (التعلم الإشرافي وغير الإشرافي) وتطبيقات
+                  عملية.
+                </li>
+                <li
+                  data-en="Building a simple chatbot and an AI-powered game."
+                  data-ar="بناء روبوت محادثة بسيط ولعبة تعمل بالذكاء الاصطناعي."
+                >
+                  بناء روبوت محادثة بسيط ولعبة تعمل بالذكاء الاصطناعي.
+                </li>
+                <li
+                  data-en="Developing a Capstone Project and presenting your work professionally."
+                  data-ar="تطوير مشروع تخرج وعرضه بشكل احترافي."
+                >
+                  تطوير مشروع تخرج وعرضه بشكل احترافي.
+                </li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                data-en="Close"
+                data-ar="إغلاق"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <img
+                src="./image/logo.jpg"
+                alt="Edu Masters Logo"
+                class="footer-logo mb-3"
+              />
+              <p
+                data-en="Empowering students with quality education and practical skills for a successful future."
+                data-ar="تمكين الطلاب بتعليم عالي الجودة ومهارات عملية لمستقبل ناجح."
+              >
+                Empowering students with quality education and practical skills
+                for a successful future.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <h4
+                class="footer-title"
+                data-en="Quick Links"
+                data-ar="روابط سريعة"
+              >
+                Quick Links
+              </h4>
+              <ul class="footer-links">
+                <li>
+                  <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+                </li>
+                <li>
+                  <a href="#features" data-en="Features" data-ar="المميزات"
+                    >Features</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#instructors"
+                    data-en="Instructors"
+                    data-ar="المدربون"
+                    >Instructors</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#testimonials"
+                    data-en="Testimonials"
+                    data-ar="آراء الطلاب"
+                    >Testimonials</a
+                  >
+                </li>
+                <li>
+                  <a href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+                </li>
+                <li>
+                  <a href="#contact" data-en="Contact" data-ar="اتصل بنا"
+                    >Contact</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <h4 class="footer-title" data-en="Our Courses" data-ar="دوراتنا">
+                Our Courses
+              </h4>
+              <ul class="footer-links">
+                <li>
+                  <a href="#" data-en="Web Development" data-ar="تطوير الويب"
+                    >Web Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    data-en="Mobile Development"
+                    data-ar="تطوير تطبيقات الجوال"
+                    >Mobile Development</a
+                  >
+                </li>
+                <li>
+                  <a href="#" data-en="Kids Coding" data-ar="برمجة للأطفال"
+                    >Kids Coding</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <h4
+                class="footer-title"
+                data-en="Newsletter"
+                data-ar="النشرة الإخبارية"
+              >
+                Newsletter
+              </h4>
+              <p
+                data-en="Subscribe to our newsletter for updates on new courses and events."
+                data-ar="اشترك في نشرتنا الإخبارية للحصول على تحديثات حول الدورات والفعاليات الجديدة."
+              >
+                Subscribe to our newsletter for updates on new courses and
+                events.
+              </p>
+              <form class="newsletter-form">
+                <div class="input-group mb-3">
+                  <input
+                    type="email"
+                    class="form-control"
+                    placeholder="Your Email"
+                    data-en-placeholder="Your Email"
+                    data-ar-placeholder="بريدك الإلكتروني"
+                  />
+                  <button
+                    class="btn primary-btn"
+                    type="submit"
+                    data-en="Subscribe"
+                    data-ar="اشترك"
+                  >
+                    Subscribe
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="row">
+            <div class="col-md-6">
+              <p
+                class="copyright"
+                data-en="&copy; 2023 Edu Masters. All rights reserved."
+                data-ar="&copy; 2023 إيدو ماسترز. جميع الحقوق محفوظة."
+              >
+                &copy; 2023 Edu Masters. All rights reserved.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <ul class="footer-bottom-links">
+                <li>
+                  <a href="#" data-en="Privacy Policy" data-ar="سياسة الخصوصية"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a href="#" data-en="Terms of Service" data-ar="شروط الخدمة"
+                    >Terms of Service</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // الكود ده موجود بالفعل داخل وسم <script> في نهاية ملف الـ HTML
+      function showCategory(category) {
+        // 1. تحديد كل الأجزاء الخاصة بالكورسات
+        const allContents = document.querySelectorAll(".course-details");
+
+        // 2. إخفاء كل الأجزاء
+        allContents.forEach((content) => {
+          content.style.display = "none";
+        });
+
+        // 3. إظهار الجزء الخاص بالفئة اللي تم اختيارها
+        const selectedContent = document.getElementById(category + "Content");
+        if (selectedContent) {
+          selectedContent.style.display = "flex";
+        }
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        showCategory("kids");
+      });
+    </script>
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="./script.js"></script>
+    <!-- Inline JS for critical functionality -->
+    <script>
+      // Immediate content display and critical functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        // Set default language
+        const defaultLang = "en";
+
+        // Update all elements with data-en and data-ar attributes immediately
+        document.querySelectorAll("[data-en][data-ar]").forEach((element) => {
+          element.textContent = element.getAttribute(`data-${defaultLang}`);
+        });
+
+        // Update input placeholders
+        document
+          .querySelectorAll("[data-en-placeholder][data-ar-placeholder]")
+          .forEach((element) => {
+            element.setAttribute(
+              "placeholder",
+              element.getAttribute(`data-${defaultLang}-placeholder`)
+            );
+          });
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+          themeToggle.addEventListener("click", function () {
+            const currentTheme =
+              document.documentElement.getAttribute("data-theme") || "light";
+            const newTheme = currentTheme === "light" ? "dark" : "light";
+
+            document.documentElement.setAttribute("data-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+
+            // Update icon
+            if (newTheme === "dark") {
+              themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+              themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+          });
+        }
+
+        // Language toggle functionality
+        const langToggle = document.getElementById("langToggle");
+        if (langToggle) {
+          langToggle.addEventListener("click", function () {
+            const currentLang =
+              document.documentElement.getAttribute("lang") || "en";
+            const newLang = currentLang === "en" ? "ar" : "en";
+
+            document.documentElement.setAttribute("lang", newLang);
+            localStorage.setItem("language", newLang);
+
+            // Set text direction
+            if (newLang === "ar") {
+              document.body.setAttribute("dir", "rtl");
+              langToggle.textContent =
+                langToggle.getAttribute("data-ar") || "English";
+            } else {
+              document.body.setAttribute("dir", "ltr");
+              langToggle.textContent =
+                langToggle.getAttribute("data-en") || "العربية";
+            }
+
+            // Update all content
+            document
+              .querySelectorAll("[data-en][data-ar]")
+              .forEach((element) => {
+                element.textContent = element.getAttribute(`data-${newLang}`);
+              });
+
+            // Update placeholders
+            document
+              .querySelectorAll("[data-en-placeholder][data-ar-placeholder]")
+              .forEach((element) => {
+                element.setAttribute(
+                  "placeholder",
+                  element.getAttribute(`data-${newLang}-placeholder`)
+                );
+              });
+          });
+        }
+
+        // Initialize theme from localStorage
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+          if (themeToggle) {
+            if (savedTheme === "dark") {
+              themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+              themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+          }
+        }
+
+        // Initialize language from localStorage
+        const savedLang = localStorage.getItem("language");
+        if (savedLang) {
+          document.documentElement.setAttribute("lang", savedLang);
+          if (savedLang === "ar") {
+            document.body.setAttribute("dir", "rtl");
+            if (langToggle) {
+              langToggle.textContent =
+                langToggle.getAttribute("data-ar") || "English";
+            }
+
+            // Update all content to Arabic
+            document
+              .querySelectorAll("[data-en][data-ar]")
+              .forEach((element) => {
+                element.textContent = element.getAttribute("data-ar");
+              });
+
+            // Update placeholders to Arabic
+            document
+              .querySelectorAll("[data-en-placeholder][data-ar-placeholder]")
+              .forEach((element) => {
+                element.setAttribute(
+                  "placeholder",
+                  element.getAttribute("data-ar-placeholder")
+                );
+              });
+          }
+        }
+
+        // Initialize AOS if available
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 800,
+            easing: "ease-in-out",
+            once: true,
+            mirror: false,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

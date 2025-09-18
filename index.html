@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learnix Academy</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <style>
+      /* Fallback styles in case external CSS fails to load */
+      :root {
+        --primary-color: #4e57d4;
+        --text-color: #333;
+        --bg-color: #fff;
+      }
+      [data-theme="dark"] {
+        --primary-color: #6c74e2;
+        --text-color: #f0f0f0;
+        --bg-color: #121212;
+      }
+      body {
+        color: var(--text-color);
+        background-color: var(--bg-color);
+      }
+      body[dir="rtl"] {
+        text-align: right;
+      }
+      .img-admin img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .img-admin img:hover {
+        transform: scale(1.05);
+      }
+      /* تنسيق الفقرات الموجودة داخل img-admin */
+/* Existing styles for the light theme */
+.img-admin p {
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+    color: #333;
+}
+
+/* New styles for the dark theme using CSS variables */
+[data-theme="dark"] .img-admin p {
+    background-color: var(--bg-color-alt);
+    color: var(--text-color);
+    box-shadow: var(--card-shadow);
+}
+
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="#">
+            <img
+              src="./image/logo.jpg"
+              alt="Edu Masters Logo"
+              class="logo-img"
+            />
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#home"
+                  data-en="Home"
+                  data-ar="الرئيسية"
+                  >Home</a
+                >
+              </li>
+                            <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#administration"
+                  data-en="Administration"
+                  data-ar="الأداره"
+                  >Administration</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#features"
+                  data-en="Features"
+                  data-ar="المميزات"
+                  >Features</a
+                >
+              </li>
+
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./courses.html"
+                  data-en="Courses"
+                  data-ar="الكورسات"
+                  >Courses</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#about"
+                  data-en="About Us"
+                  data-ar="نبذه عنا "
+                  >About Us</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#faq"
+                  data-en="FAQ"
+                  data-ar="الأسئلة الشائعة"
+                  >FAQ</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#contact"
+                  data-en="Contact"
+                  data-ar="اتصل بنا"
+                  >Contact</a
+                >
+              </li>
+              <li class="nav-item">
+                <button
+                  id="themeToggle"
+                  class="btn btn-sm btn-outline-primary ms-2"
+                  onclick="toggleTheme()"
+                >
+                  <i class="fas fa-moon"></i>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button
+                  id="langToggle"
+                  class="btn btn-sm btn-outline-primary ms-2"
+                  onclick="toggleLanguage()"
+                  data-en="العربية"
+                  data-ar="English"
+                >
+                  العربية
+                </button>
+              </li>
+            </ul>
+
+            <!-- الأزرار القديمة تمت إزالتها وإضافتها في القائمة الرئيسية -->
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+            <h1
+            class="hero-title"
+            data-en="Transform Your Future with Quality Education"
+            data-ar="حوّل مستقبلك مع تعليم عالي الجودة"
+            >
+              Transform Your Future with Quality Education
+            </h1>
+            <p
+              class="hero-subtitle"
+              data-en="Join our academy and unlock your potential with expert-led courses and real-world training opportunities"
+              data-ar="انضم إلى أكاديميتنا واكتشف إمكاناتك مع دورات يقودها خبراء وفرص تدريب في العالم الحقيقي"
+            >
+              Join our academy and unlock your potential with expert-led courses
+              and real-world training opportunities
+            </p>
+            <div class="cta-buttons">
+              <button
+                class="btn primary-btn"
+                data-en="Join Now"
+                data-ar="انضم الآن"
+              >
+                Join Now
+              </button>
+              <button
+                class="btn secondary-btn"
+                data-en="Explore Courses"
+                data-ar="استكشف الدورات"
+              >
+                Explore Courses
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000">
+            <img
+              src="./image/acadmy2.jpg"
+              alt="Education"
+              class="img-fluid hero-image"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- Administration -->
+  <section id="administration">
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <h2 class="section-title" data-en="Administration" data-ar="الادارة">
+          Administration
+        </h2>
+        <p
+          class="section-subtitle"
+          data-en="The administration team… Behind every success lies a story of organization and planning."
+          data-ar="فريق الإدارة.. وراء كل نجاح قصة تنظيم وتخطيط مميز."
+        >
+          Discover the advantages that set us apart
+        </p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="img-admin col-lg-3 col-md-6 col-sm-6">
+          <p data-en="Ahmed Abdelkhalek" data-ar="احمد عبدالخالق">
+            احمد عبدالخالق
+          </p>
+        </div>
+  
+        <div class="img-admin col-lg-3 col-md-6 col-sm-6">
+          <p data-en="Wessam Zakaria." data-ar=" وسام زكريا">
+            وسام زكريا سلامه
+          </p>
+        </div>
+  
+        <div class="img-admin col-lg-3 col-md-6 col-sm-6">
+          <p data-en="Menna Tullah Ala  " data-ar=" منه الله علاء">
+            منه الله علاء
+          </p>
+        </div>
+  
+        <div class="img-admin col-lg-3 col-md-6 col-sm-6">
+          <p data-en="Habiba Khalaf" data-ar=" حبيبة خلف">حبيبه خلف</p>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <h2
+            class="section-title"
+            data-en="Why Choose Us"
+            data-ar="لماذا تختارنا"
+          >
+            Why Choose Us
+          </h2>
+          <p
+            class="section-subtitle"
+            data-en="Discover the advantages that set us apart"
+            data-ar="اكتشف المزايا التي تميزنا"
+          >
+            Discover the advantages that set us apart
+          </p>
+        </div>
+
+        <div class="row">
+          <div
+            class="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-certificate"></i>
+              </div>
+              <h3 data-en="Certified Courses" data-ar="دورات معتمدة">
+                Certified Courses
+              </h3>
+              <p
+                data-en="Get internationally recognized certificates upon completion"
+                data-ar="احصل على شهادات معترف بها دولياً عند الانتهاء"
+              >
+                Get internationally recognized certificates upon completion
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-building"></i>
+              </div>
+              <h3 data-en="Company Training" data-ar="تدريب في شركات">
+                Company Training
+              </h3>
+              <p
+                data-en="Paid practical training in leading companies"
+                data-ar="تدريب عملي مدفوع في شركات رائدة"
+              >
+                Paid practical training in leading companies
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <h3 data-en="Job Opportunities" data-ar="فرص عمل">
+                Job Opportunities
+              </h3>
+              <p
+                data-en="Employment for top performers after training"
+                data-ar="توظيف للمتفوقين بعد التدريب"
+              >
+                Employment for top performers after training
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3 data-en="All Age Groups" data-ar="جميع الفئات العمرية">
+                All Age Groups
+              </h3>
+              <p
+                data-en="Educational content for children and adults"
+                data-ar="محتوى تعليمي للأطفال والكبار"
+              >
+                Educational content for children and adults
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <h2 class="section-title" data-en="About Us" data-ar="عن الشركة">
+            About Us
+          </h2>
+          <p
+            class="section-subtitle"
+            data-en="Learn more about our company and what we do"
+            data-ar="تعرف على المزيد عن شركتنا وما نقدمه"
+          >
+            Learn more about our company and what we do
+          </p>
+        </div>
+
+        <div class="row align-items-center">
+          <div
+            class="col-lg-6 mb-4 mb-lg-0"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="about-image-container">
+              <img
+                src="./image/acadmy2.jpg"
+                class="img-fluid rounded"
+                alt="About Our Company"
+              />
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="about-content">
+              <div class="accordion" id="aboutAccordion">
+                <!-- من نحن؟ -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingOne">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapseOne"
+                      aria-expanded="true"
+                      aria-controls="collapseOne"
+                      data-en="Who We Are"
+                      data-ar="من نحن؟"
+                    >
+                      من نحن؟
+                    </button>
+                  </h2>
+                  <div
+                    id="collapseOne"
+                    class="accordion-collapse collapse show"
+                    aria-labelledby="headingOne"
+                    data-bs-parent="#aboutAccordion"
+                  >
+                    <div class="accordion-body">
+                      <p
+                        class="about-text"
+                        data-en="Learnix Academy, founded in July 2025, is a specialized educational academy focused on teaching programming and soft skills for kids and youth aged 6 to 25 years old. We believe that every child and young adult can learn coding and think like geniuses – even if they start from scratch!"
+                        data-ar="أكاديمية Learnix Academy اتأسست في يوليو 2025 كأكاديمية متخصصة في تعليم البرمجة والمهارات الناعمة للأطفال والشباب من عمر 6 إلى 25 سنة. إيماننا الأساسي إن أي طفل أو شاب يقدر يتعلم البرمجة ويفكر زي العباقرة، حتى لو بدأ من الصفر!"
+                      >
+                        أكاديمية Learnix Academy اتأسست في يوليو 2025 كأكاديمية
+                        متخصصة في تعليم البرمجة والمهارات الناعمة للأطفال
+                        والشباب من عمر 6 إلى 25 سنة. إيماننا الأساسي إن أي طفل
+                        أو شاب يقدر يتعلم البرمجة ويفكر زي العباقرة، حتى لو بدأ
+                        من الصفر!
+                      </p>
+                      <p
+                        class="about-text"
+                        data-en="Our programs are interactive, practical, and age-appropriate, designed to provide hands-on learning through real-world projects, empowering the next generation of innovators to thrive in the tech world."
+                        data-ar="بنقدّم مناهج تفاعلية وعملية مناسبة لكل فئة عمرية، مبنية على التجربة والتطبيق العملي من خلال مشاريع حقيقية، علشان نساعد الجيل الجديد يكون مبدع وقادر يدخل سوق العمل."
+                      >
+                        بنقدّم مناهج تفاعلية وعملية مناسبة لكل فئة عمرية، مبنية
+                        على التجربة والتطبيق العملي من خلال مشاريع حقيقية، علشان
+                        نساعد الجيل الجديد يكون مبدع وقادر يدخل سوق العمل.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- أهدافنا -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingTwo">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapseTwo"
+                      aria-expanded="false"
+                      aria-controls="collapseTwo"
+                      data-en="Our Mission"
+                      data-ar="أهدافنا"
+                    >
+                      أهدافنا
+                    </button>
+                  </h2>
+                  <div
+                    id="collapseTwo"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="headingTwo"
+                    data-bs-parent="#aboutAccordion"
+                  >
+                    <div class="accordion-body">
+                      <ul>
+                        <li
+                          data-en="Make coding fun and easy to learn."
+                          data-ar="جعل تعلم البرمجة ممتع وسهل."
+                        >
+                          جعل تعلم البرمجة ممتع وسهل.
+                        </li>
+                        <li
+                          data-en="Develop problem-solving and critical thinking skills."
+                          data-ar="تنمية مهارات التفكير النقدي وحل المشكلات."
+                        >
+                          تنمية مهارات التفكير النقدي وحل المشكلات.
+                        </li>
+                        <li
+                          data-en="Help students understand and apply concepts, not just memorize."
+                          data-ar="مساعدة الطالب على الفهم والتطبيق مش الحفظ فقط."
+                        >
+                          مساعدة الطالب على الفهم والتطبيق مش الحفظ فقط.
+                        </li>
+                        <li
+                          data-en="Enable students to build real coding projects."
+                          data-ar="تمكين الطلاب من تنفيذ مشاريع برمجية حقيقية."
+                        >
+                          تمكين الطلاب من تنفيذ مشاريع برمجية حقيقية.
+                        </li>
+                        <li
+                          data-en="Inspire a generation of programmers and entrepreneurs."
+                          data-ar="بناء جيل من المبرمجين ورواد الأعمال."
+                        >
+                          بناء جيل من المبرمجين ورواد الأعمال.
+                        </li>
+                        <li
+                          data-en="Teach students from beginner to professional level."
+                          data-ar="تعليم من الصفر إلى الاحتراف."
+                        >
+                          تعليم من الصفر إلى الاحتراف.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- مميزاتنا -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingThree">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapseThree"
+                      aria-expanded="false"
+                      aria-controls="collapseThree"
+                      data-en="Why Learnix?"
+                      data-ar="مميزاتنا"
+                    >
+                      مميزاتنا
+                    </button>
+                  </h2>
+                  <div
+                    id="collapseThree"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="headingThree"
+                    data-bs-parent="#aboutAccordion"
+                  >
+                    <div class="accordion-body">
+                      <ul>
+                        <li
+                          data-en="Preparing students for the job market."
+                          data-ar="تأهيل الطلاب لسوق العمل."
+                        >
+                          تأهيل الطلاب لسوق العمل.
+                        </li>
+                        <li
+                          data-en="Professional and experienced instructors."
+                          data-ar="مدربين محترفين بخبرة عملية."
+                        >
+                          مدربين محترفين بخبرة عملية.
+                        </li>
+                        <li
+                          data-en="Real graduation projects."
+                          data-ar="مشاريع تخرج حقيقية."
+                        >
+                          مشاريع تخرج حقيقية.
+                        </li>
+                        <li
+                          data-en="Training in soft skills and entrepreneurship."
+                          data-ar="تعليم المهارات الناععة وريادة الأعمال."
+                        >
+                          تعليم المهارات الناععة وريادة الأعمال.
+                        </li>
+                        <li
+                          data-en="Accredited certificates."
+                          data-ar="شهادات معتمدة."
+                        >
+                          شهادات معتمدة.
+                        </li>
+                        <li
+                          data-en="Individual follow-up with every student."
+                          data-ar="متابعة فردية مع كل طالب."
+                        >
+                          متابعة فردية مع كل طالب.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <h2
+            class="section-title"
+            data-en="Frequently Asked Questions"
+            data-ar="الأسئلة الشائعة"
+          >
+            Frequently Asked Questions
+          </h2>
+          <p
+            class="section-subtitle"
+            data-en="Find answers to common questions"
+            data-ar="اعثر على إجابات للأسئلة الشائعة"
+          >
+            Find answers to common questions
+          </p>
+        </div>
+
+        <div
+          class="accordion"
+          id="faqAccordion"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq1"
+              >
+                <span
+                  data-en="How long are the courses?"
+                  data-ar="ما هي مدة الدورات؟"
+                  >How long are the courses?</span
+                >
+              </button>
+            </h2>
+            <div
+              id="faq1"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                <p
+                  data-en="Our courses range from 4 weeks to 6 months, depending on the program and specialization. Each course is designed to provide comprehensive knowledge while fitting into your schedule."
+                  data-ar="تتراوح دوراتنا من 4 أسابيع إلى 6 أشهر، اعتمادًا على البرنامج والتخصص. تم تصميم كل دورة لتوفير معرفة شاملة مع ملاءمتها لجدولك الزمني."
+                >
+                  Our courses range from 4 weeks to 6 months, depending on the
+                  program and specialization. Each course is designed to provide
+                  comprehensive knowledge while fitting into your schedule.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq2"
+              >
+                <span
+                  data-en="Are there any prerequisites for enrolling?"
+                  data-ar="هل هناك متطلبات مسبقة للتسجيل؟"
+                  >Are there any prerequisites for enrolling?</span
+                >
+              </button>
+            </h2>
+            <div
+              id="faq2"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                <p
+                  data-en="Prerequisites vary by course. Beginner courses have no requirements, while advanced courses may require basic knowledge or completion of prerequisite courses. Check each course description for specific requirements."
+                  data-ar="تختلف المتطلبات المسبقة حسب الدورة. لا تتطلب الدورات للمبتدئين أي متطلبات، بينما قد تتطلب الدورات المتقدمة معرفة أساسية أو إكمال دورات تمهيدية. تحقق من وصف كل دورة للمتطلبات المحددة."
+                >
+                  Prerequisites vary by course. Beginner courses have no
+                  requirements, while advanced courses may require basic
+                  knowledge or completion of prerequisite courses. Check each
+                  course description for specific requirements.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq3"
+              >
+                <span
+                  data-en="How does the company training program work?"
+                  data-ar="كيف يعمل برنامج التدريب في الشركات؟"
+                  >How does the company training program work?</span
+                >
+              </button>
+            </h2>
+            <div
+              id="faq3"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                <p
+                  data-en="After completing the theoretical part of your course, top-performing students are placed in our partner companies for 2-3 months of paid practical training. This provides real-world experience and often leads to job offers."
+                  data-ar="بعد الانتهاء من الجزء النظري من دورتك، يتم وضع الطلاب المتفوقين في شركاتنا الشريكة لمدة 2-3 أشهر من التدريب العملي المدفوع. هذا يوفر خبرة في العالم الحقيقي وغالبًا ما يؤدي إلى عروض عمل."
+                >
+                  After completing the theoretical part of your course,
+                  top-performing students are placed in our partner companies
+                  for 2-3 months of paid practical training. This provides
+                  real-world experience and often leads to job offers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq4"
+              >
+                <span
+                  data-en="Do you offer financial aid or payment plans?"
+                  data-ar="هل تقدمون مساعدة مالية أو خطط دفع؟"
+                  >Do you offer financial aid or payment plans?</span
+                >
+              </button>
+            </h2>
+            <div
+              id="faq4"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                <p
+                  data-en="Yes, we offer various payment plans and scholarships for qualified applicants. We also have a 'Study Now, Pay Later' option for select programs. Contact our admissions team for more details."
+                  data-ar="نعم، نقدم خطط دفع مختلفة ومنح دراسية للمتقدمين المؤهلين. لدينا أيضًا خيار 'ادرس الآن، ادفع لاحقًا' لبرامج مختارة. اتصل بفريق القبول لدينا لمزيد من التفاصيل."
+                >
+                  Yes, we offer various payment plans and scholarships for
+                  qualified applicants. We also have a 'Study Now, Pay Later'
+                  option for select programs. Contact our admissions team for
+                  more details.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <h2 class="section-title" data-en="Contact Us" data-ar="اتصل بنا">
+            Contact Us
+          </h2>
+          <p
+            class="section-subtitle"
+            data-en="Get in touch with our team"
+            data-ar="تواصل مع فريقنا"
+          >
+            Get in touch with our team
+          </p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-5" data-aos="fade-right">
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-text">
+                  <h4 data-en="Our Location" data-ar="موقعنا">Our Location</h4>
+                  <p data-en="ONLINE" data-ar="عبر الانترنت">ONLINE</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="contact-text">
+                  <h4 data-en="Call Us" data-ar="اتصل بنا">Call Us</h4>
+                  <p data-en="01556663524" data-ar=" 01556663524">
+                    01556663524
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-text">
+                  <h4 data-en="Email Us" data-ar="راسلنا">Email Us</h4>
+                  <p
+                    data-en="Learnix37@gmail.com"
+                    data-ar="Learnix37@gmail.com"
+                  >
+                    Learnix37@gmail.com
+                  </p>
+                </div>
+              </div>
+
+              <div class="social-links mt-4">
+                <h4 data-en="Follow Us" data-ar="تابعنا">Follow Us</h4>
+                <div class="social-icons">
+                  <a href="https://www.facebook.com/share/1BwqEN6szN/"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a
+                    href="Take a look at Learnix (@learnix37): https://x.com/learnix37?t=R2YzhewrTMTXlyJZqynf1A&s=08"
+                    ><i class="fab fa-twitter"></i
+                  ></a>
+                  <a href="https://www.instagram.com/learnixacademy8/"
+                    ><i class="fab fa-instagram"></i
+                  ></a>
+                  <a
+                    href="c:\Users\Lenovo\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\06AC68CC0DB1C6C3992EB55812168E55\https---
+                                www.linkedin.com-in-learnix-academy-579839374-utm_sourc
+                                e=share&utm_campaign=share_via&utm_con.url"
+                    ><i class="fab fa-linkedin-in"></i
+                  ></a>
+                  <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7" data-aos="fade-left">
+            <form class="contact-form" action="index.php" method="POST">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="name"
+                      placeholder="Your Name"
+                      data-en-placeholder="Your Name"
+                      data-ar-placeholder="اسمك"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <input
+                      type="email"
+                      class="form-control"
+                      name="email"
+                      placeholder="Your Email"
+                      data-en-placeholder="Your Email"
+                      data-ar-placeholder="بريدك الإلكتروني"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="form-group mb-3">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="subject"
+                  placeholder="Subject"
+                  data-en-placeholder="Subject"
+                  data-ar-placeholder="الموضوع"
+                />
+              </div>
+              <div class="form-group mb-3">
+                <textarea
+                  class="form-control"
+                  rows="5"
+                  name="message"
+                  placeholder="Your Message"
+                  data-en-placeholder="Your Message"
+                  data-ar-placeholder="رسالتك"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn primary-btn"
+                data-en="Send Message"
+                data-ar="إرسال الرسالة"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <img
+                src="./image/logo.jpg"
+                alt="Edu Masters Logo"
+                class="footer-logo mb-3"
+              />
+              <p
+                data-en="Empowering students with quality education and practical skills for a successful future."
+                data-ar="تمكين الطلاب بتعليم عالي الجودة ومهارات عملية لمستقبل ناجح."
+              >
+                Empowering students with quality education and practical skills
+                for a successful future.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <h4
+                class="footer-title"
+                data-en="Quick Links"
+                data-ar="روابط سريعة"
+              >
+                Quick Links
+              </h4>
+              <ul class="footer-links">
+                <li>
+                  <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+                </li>
+                <li>
+                  <a href="#features" data-en="Features" data-ar="المميزات"
+                    >Features</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#instructors"
+                    data-en="Instructors"
+                    data-ar="المدربون"
+                    >Instructors</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#testimonials"
+                    data-en="Testimonials"
+                    data-ar="آراء الطلاب"
+                    >Testimonials</a
+                  >
+                </li>
+                <li>
+                  <a href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+                </li>
+                <li>
+                  <a href="#contact" data-en="Contact" data-ar="اتصل بنا"
+                    >Contact</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <h4 class="footer-title" data-en="Our Courses" data-ar="دوراتنا">
+                Our Courses
+              </h4>
+              <ul class="footer-links">
+                <li>
+                  <a href="#" data-en="Web Development" data-ar="تطوير الويب"
+                    >Web Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    data-en="Mobile Development"
+                    data-ar="تطوير تطبيقات الجوال"
+                    >Mobile Development</a
+                  >
+                </li>
+                <li>
+                  <a href="#" data-en="Kids Coding" data-ar="برمجة للأطفال"
+                    >Kids Coding</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-widget">
+              <h4
+                class="footer-title"
+                data-en="Newsletter"
+                data-ar="النشرة الإخبارية"
+              >
+                Newsletter
+              </h4>
+              <p
+                data-en="Subscribe to our newsletter for updates on new courses and events."
+                data-ar="اشترك في نشرتنا الإخبارية للحصول على تحديثات حول الدورات والفعاليات الجديدة."
+              >
+                Subscribe to our newsletter for updates on new courses and
+                events.
+              </p>
+              <form class="newsletter-form">
+                <div class="input-group mb-3">
+                  <input
+                    type="email"
+                    class="form-control"
+                    placeholder="Your Email"
+                    data-en-placeholder="Your Email"
+                    data-ar-placeholder="بريدك الإلكتروني"
+                  />
+                  <button
+                    class="btn primary-btn"
+                    type="submit"
+                    data-en="Subscribe"
+                    data-ar="اشترك"
+                  >
+                    Subscribe
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="row">
+            <div class="col-md-6">
+              <p
+                class="copyright"
+                data-en="&copy; 2023 Edu Masters. All rights reserved."
+                data-ar="&copy; 2023 إيدو ماسترز. جميع الحقوق محفوظة."
+              >
+                &copy; 2023 Edu Masters. All rights reserved.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <ul class="footer-bottom-links">
+                <li>
+                  <a href="#" data-en="Privacy Policy" data-ar="سياسة الخصوصية"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a href="#" data-en="Terms of Service" data-ar="شروط الخدمة"
+                    >Terms of Service</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="./script.js"></script>
+
+    <!-- Inline JS for critical functionality -->
+    <script>
+      // Immediate content display and critical functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        // Set default language
+        const defaultLang = "en";
+
+        // Update all elements with data-en and data-ar attributes immediately
+        document.querySelectorAll("[data-en][data-ar]").forEach((element) => {
+          element.textContent = element.getAttribute(`data-${defaultLang}`);
+        });
+
+        // Update input placeholders
+        document
+          .querySelectorAll("[data-en-placeholder][data-ar-placeholder]")
+          .forEach((element) => {
+            element.setAttribute(
+              "placeholder",
+              element.getAttribute(`data-${defaultLang}-placeholder`)
+            );
+          });
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+          themeToggle.addEventListener("click", function () {
+            const currentTheme =
+              document.documentElement.getAttribute("data-theme") || "light";
+            const newTheme = currentTheme === "light" ? "dark" : "light";
+
+            document.documentElement.setAttribute("data-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+
+            // Update icon
+            if (newTheme === "dark") {
+              themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+              themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+          });
+        }
+
+        // Language toggle functionality
+        const langToggle = document.getElementById("langToggle");
+        if (langToggle) {
+          langToggle.addEventListener("click", function () {
+            const currentLang =
+              document.documentElement.getAttribute("lang") || "en";
+            const newLang = currentLang === "en" ? "ar" : "en";
+
+            document.documentElement.setAttribute("lang", newLang);
+            localStorage.setItem("language", newLang);
+
+            // Set text direction
+            if (newLang === "ar") {
+              document.body.setAttribute("dir", "rtl");
+              langToggle.textContent =
+                langToggle.getAttribute("data-ar") || "English";
+            } else {
+              document.body.setAttribute("dir", "ltr");
+              langToggle.textContent =
+                langToggle.getAttribute("data-en") || "العربية";
+            }
+
+            // Update all content
+            document
+              .querySelectorAll("[data-en][data-ar]")
+              .forEach((element) => {
+                element.textContent = element.getAttribute(`data-${newLang}`);
+              });
+
+            // Update placeholders
+            document
+              .querySelectorAll("[data-en-placeholder][data-ar-placeholder]")
+              .forEach((element) => {
+                element.setAttribute(
+                  "placeholder",
+                  element.getAttribute(`data-${newLang}-placeholder`)
+                );
+              });
+          });
+        }
+
+        // Initialize theme from localStorage
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+          if (themeToggle) {
+            if (savedTheme === "dark") {
+              themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+              themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+          }
+        }
+
+        // Initialize language from localStorage
+        const savedLang = localStorage.getItem("language");
+        if (savedLang) {
+          document.documentElement.setAttribute("lang", savedLang);
+          if (savedLang === "ar") {
+            document.body.setAttribute("dir", "rtl");
+            if (langToggle) {
+              langToggle.textContent =
+                langToggle.getAttribute("data-ar") || "English";
+            }
+
+            // Update all content to Arabic
+            document
+              .querySelectorAll("[data-en][data-ar]")
+              .forEach((element) => {
+                element.textContent = element.getAttribute("data-ar");
+              });
+
+            // Update placeholders to Arabic
+            document
+              .querySelectorAll("[data-en-placeholder][data-ar-placeholder]")
+              .forEach((element) => {
+                element.setAttribute(
+                  "placeholder",
+                  element.getAttribute("data-ar-placeholder")
+                );
+              });
+          }
+        }
+
+        // Initialize AOS if available
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 800,
+            easing: "ease-in-out",
+            once: true,
+            mirror: false,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
